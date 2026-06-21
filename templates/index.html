@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Klasifikasi Kualitas Daun Sereh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 380px;
+        }
+        h1 {
+            font-size: 20px;
+            color: #2e7d32;
+            margin-bottom: 6px;
+        }
+        p.subtitle {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+        input[type="file"] {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button:hover {
+            background: #256428;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🌿 Klasifikasi Kualitas Daun Sereh</h1>
+        <p class="subtitle">Upload foto daun sereh untuk dianalisis dengan Fuzzy Logic</p>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="gambar" accept="image/*" required>
+            <br>
+            <button type="submit">Analisis Gambar</button>
+        </form>
+    </div>
+</body>
+</html>

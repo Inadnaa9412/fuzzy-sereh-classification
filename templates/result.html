@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Klasifikasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f3;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            width: 460px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 19px;
+            color: #2e7d32;
+            margin-bottom: 16px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .label {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: white;
+        }
+        .layak { background: #2e7d32; }
+        .kurang { background: #f9a825; }
+        .tidak { background: #c62828; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #e8f5e9;
+        }
+        .skor {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 14px;
+        }
+        a.back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2e7d32;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Hasil Klasifikasi Daun Sereh</h1>
+
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Gambar daun">
+
+        {% if hasil.label == "Layak" %}
+            <div class="label layak">{{ hasil.label }}</div>
+        {% elif hasil.label == "Kurang Layak" %}
+            <div class="label kurang">{{ hasil.label }}</div>
+        {% else %}
+            <div class="label tidak">{{ hasil.label }}</div>
+        {% endif %}
+
+        <p class="skor">Skor Kualitas: <strong>{{ hasil.skor }}</strong> / 100</p>
+
+        <table>
+            <tr>
+                <th>Fitur</th>
+                <th>Nilai</th>
+            </tr>
+            <tr>
+                <td>Kehijauan</td>
+                <td>{{ fitur.kehijauan }}</td>
+            </tr>
+            <tr>
+                <td>Kekuningan</td>
+                <td>{{ fitur.kekuningan }}</td>
+            </tr>
+            <tr>
+                <td>Brightness</td>
+                <td>{{ fitur.brightness }}</td>
+            </tr>
+        </table>
+
+        <a class="back" href="/">&larr; Upload gambar lain</a>
+    </div>
+</body>
+</html>
