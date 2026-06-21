@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sistem Klasifikasi Kualitas Daun Sereh Berbasis Fuzzy Logic
 
 ## Struktur Proyek
@@ -72,3 +73,6 @@ Ditampilkan di result.html
   kategori output (Tidak Layak=20, Kurang Layak=50, Layak=85).
 - Jika ingin akurasi ekstraksi warna lebih baik, bisa diganti ke OpenCV
   (`cv2`) untuk deteksi warna yang lebih presisi.
+=======
+# fuzzy-sereh-classification
+>>>>>>> fa723ef0fd77c434dd4adeab6b0f7e29c86a3211
